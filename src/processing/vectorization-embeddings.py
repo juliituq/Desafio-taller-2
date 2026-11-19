@@ -13,7 +13,6 @@ def vectorizar(texto, modelo):
     return np.mean(vectores, axis=0)
 
 train = pd.read_csv("Data/Splits/train.csv")
-valid = pd.read_csv("Data/Splits/validacion.csv")
 test = pd.read_csv("Data/Splits/test.csv")
 
 sentences = train["texto_limpio"].fillna("").str.split().tolist()
@@ -35,7 +34,6 @@ w2v_cbow.save("Data/Final/word2vec_cbow.model")
 
 for nombre, dataset in [
     ("train", train),
-    ("valid", valid),
     ("test", test)
 ]:
     textos = dataset["texto_limpio"].fillna("")
